@@ -12,13 +12,23 @@ let menu = [
   { name: "chainmail chestplate", type: "armor", price: "4" },
   { name: "diamond helmet", type: "armor", price: "6" },
   { name: "mending", type: "enchantment", price: "10" },
+  { name: "sharpness II", type: "enchantment", price: "8" },
+  { name: "power IV", type: "enchantment", price: "7" },
   { name: "lapis lazuli", type: "ore", price: "3" },
+  { name: "redstone", type: "ore", price: "2" },
+  { name: "iron", type: "ore", price: "2" },
   { name: "paper", type: "resource", price: "1" },
-  { name: "carrot", type: ["food", "crop"], price: "1" },
+  { name: "gunpowder", type: "resource", price: "1" },
+  { name: "spider eye", type: "resource", price: "1" },
+  { name: "carrot", type: ["crop", "food"], price: "1" },
+  { name: "potato", type: ["crop", "food"], price: "1" },
+  { name: "wheat", type: ["crop", "food"], price: "1" },
+  { name: "white terracotta", type: "block", price: "1" },
+  { name: "stone", type: "block", price: "1" },
   { name: "white terracotta", type: "block", price: "1" },
 ];
 let cart = [];
-function filterByCategory(menu, category) {} // looks at the "menu" array and scans for any food item that falls into the inputted category
+function filterByCategory(menu, category) {} // looks at the "menu" array and scans for any item that falls into the inputted category
 
 function addToCart(cart, item) {}
 
