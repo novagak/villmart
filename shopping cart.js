@@ -1,143 +1,178 @@
 let menu = [
   {
-    name: "bread",
+    name: "Bread",
     type: "food",
     price: "1",
   },
   {
-    name: "pumpkin pie",
+    name: "Pumpkin Pie",
     type: "food",
     price: "1",
   },
   {
-    name: "cooked fish",
+    name: "Cooked Fish",
     type: "food",
     price: "1",
   },
   {
-    name: "diamond sword",
+    name: "Diamond Sword",
     type: "weapon",
     price: "8",
   },
   {
-    name: "bow",
+    name: "Bow",
     type: "weapon",
     price: "4",
   },
   {
-    name: "crossbow",
+    name: "Crossbow",
     type: "weapon",
     price: "6",
   },
   {
-    name: "iron pickaxe",
+    name: "Iron Pickaxe",
     type: "tool",
     price: "5",
   },
   {
-    name: "flint n steel",
+    name: "Flint and Steel",
     type: "tool",
     price: "3",
   },
   {
-    name: "diamond axe",
+    name: "Diamond Axe",
     type: ["tool", "weapon"],
     price: "6",
   },
   {
-    name: "leather boots",
+    name: "Leather Boots",
     type: "armor",
     price: "2",
   },
   {
-    name: "chainmail chestplate",
+    name: "Chainmail Chestplate",
     type: "armor",
     price: "4",
   },
   {
-    name: "diamond helmet",
+    name: "Diamond Helmet",
     type: "armor",
     price: "6",
   },
   {
-    name: "mending",
+    name: "Mending",
     type: "enchantment",
     price: "10",
   },
   {
-    name: "sharpness II",
+    name: "Sharpness II",
     type: "enchantment",
     price: "8",
   },
   {
-    name: "power IV",
+    name: "Power IV",
     type: "enchantment",
     price: "7",
   },
   {
-    name: "lapis lazuli",
+    name: "Lapis Lazuli",
     type: "ore",
     price: "3",
   },
   {
-    name: "redstone",
+    name: "Redstone",
     type: "ore",
     price: "2",
   },
   {
-    name: "iron",
+    name: "Iron",
     type: "ore",
     price: "2",
   },
   {
-    name: "paper",
+    name: "Paper",
     type: "resource",
     price: "1",
   },
   {
-    name: "gunpowder",
+    name: "Gunpowder",
     type: "resource",
     price: "1",
   },
   {
-    name: "spider eye",
+    name: "Spider Eye",
     type: "resource",
     price: "1",
   },
   {
-    name: "carrot",
+    name: "Carrot",
     type: ["crop", "food"],
     price: "1",
   },
   {
-    name: "potato",
+    name: "Potato",
     type: ["crop", "food"],
     price: "1",
   },
   {
-    name: "watermelon",
+    name: "Watermelon Seeds",
     type: "crop",
     price: "1",
   },
   {
-    name: "white terracotta",
+    name: "White Terracotta",
     type: "block",
     price: "1",
   },
   {
-    name: "stone",
+    name: "Stone",
     type: "block",
     price: "1",
   },
   {
-    name: "white terracotta",
+    name: "White Terracotta",
     type: "block",
     price: "1",
   },
 ];
+
 let cart = [];
-function filterByCategory(menu, category) {} // looks at the "menu" array and scans for any item that falls into the inputted category
+
+function filterByCategory(menu, type) {
+  menu.forEach((item) => {
+    if (item.type === type || item.type.includes(type)) {
+      console.log(item.name);
+    }
+  });
+}
+
+filterByCategory(menu, "weapon");
 
 function addToCart(cart, item) {}
 
-// minecraft themed shopping website
+// one discount code: h3ro0fth3v1llage (30% discount)
+
+// for cart: items should be in an array instead of an array of objects
+
+/*
+
+{
+  shoes: {},
+  watch: {}
+}
+
+const cart = {Shoes: {name: "Shoes", price: 80, qty: 1}}
+
+function addToCart(item) {
+  if(cart[item.name]) {
+    cart[item.name].qty++ if it is, add 1 to count
+  } else {
+    cart[item.name] = item; if it isnt in the cart, add it
+    }
+}
+
+addToCart({name; "Shoes", price: 80, qty: 1})
+console.log(cart);
+*/
+
+// this is faster than an array of objects becasue you can directly index an object as opposed to having to loop through the array
