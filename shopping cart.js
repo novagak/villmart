@@ -136,41 +136,43 @@ let menu = [
   },
 ];
 
-let cart = [];
+let cart = { total: 0 };
 
 function filterByCategory(menu, type) {
   menu.forEach((item) => {
-    if (item.type === type || item.type.includes(type)) {
+    if (item.type.includes(type)) {
       console.log(item.name);
     }
   });
 }
 
-filterByCategory(menu, "weapon");
+// filterByCategory(menu, "food");
 
-function addToCart(cart, item) {}
+function addToCart(item) {
+  if (cart[item.name]) {
+    // if there is an item within the cart array with this name
+    cart[item.name].qty++;
+    console.log("item in cart, added 1");
+    cart.total += item.price;
+  } else {
+    cart[item.name] = item; // creates a key value pair. cart[item.name] is the key, and the value is the object inputted when running the function
+    console.log("item added to cart");
+    cart.total += item.price;
+  }
+  return "error";
+}
+
+addToCart({ name: "White Terracotta", price: 1, qty: 1 });
+addToCart({ name: "White Terracotta", price: 1, qty: 1 });
+addToCart({ name: "Barrier Block", price: 1, qty: 1 });
+
+console.log(cart);
 
 // one discount code: h3ro0fth3v1llage (30% discount)
 
 // for cart: items should be in an array instead of an array of objects
 
 /*
-
-{
-  shoes: {},
-  watch: {}
-}
-
-const cart = {Shoes: {name: "Shoes", price: 80, qty: 1}}
-
-function addToCart(item) {
-  if(cart[item.name]) {
-    cart[item.name].qty++ if it is, add 1 to count
-  } else {
-    cart[item.name] = item; if it isnt in the cart, add it
-    }
-}
-
 addToCart({name; "Shoes", price: 80, qty: 1})
 console.log(cart);
 */
