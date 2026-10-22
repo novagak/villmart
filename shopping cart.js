@@ -164,7 +164,8 @@ function addToCart(item) {
 
 addToCart({ name: "White Terracotta", price: 1, qty: 1 });
 addToCart({ name: "White Terracotta", price: 1, qty: 1 });
-addToCart({ name: "Barrier Block", price: 1, qty: 1 });
+addToCart({ name: "Barrier Block", price: 1000, qty: 1 });
+addToCart({ name: "Bedroque", price: 750, qty: 1 });
 
 console.log(cart);
 
