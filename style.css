@@ -1,0 +1,51 @@
+@font-face {
+    font-family: 'Minecraft Regular';
+    src: url(Fonts/Minecraft-Regular.otf);
+}
+@font-face {
+    font-family: 'Minecraft Bold';
+    src: url(Fonts/Minecraft-Bold.otf);
+}
+@font-face {
+    font-family: 'Minecraft Italic';
+    src: url(Fonts/Minecraft-Italic.otf);
+}
+@font-face {
+    font-family: 'Minecraft Bold Italic';
+    src: url(Fonts/Minecraft-Bold-Italic.otf);
+}
+
+html, body, * { /* dont put cosmetic details in here, put it in body */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:'Minecraft Regular';
+    font-weight: 400;
+    color:white;
+    text-shadow: 4px 4px 6px rgba(0, 0, 0, 0.8);
+    background-image: url(Images/Grass\ Block\ Background.jpg)
+}
+
+.card {
+    width: 600px;
+    height: 800px;
+    display: flex;
+    justify-content: center;
+}
+
+.card h2 {
+    font-family: 'Minecraft Bold'
+}
+
+.card p {
+    font-family: 'Minecraft Italic'
+}
+/* 
+make 1 html card ur happy with, then comment it out
+select the container
+forEach on items to inject to screen
+selecting add cart buttons
+*/

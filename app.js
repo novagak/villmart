@@ -179,3 +179,8 @@ console.log(cart);
 */
 
 // this is faster than an array of objects becasue you can directly index an object as opposed to having to loop through the array
+
+// make 1 html card ur happy with, then comment it out
+// select the container
+// forEach on items to inject to screen
+// selecting add cart buttons
