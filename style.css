@@ -26,8 +26,14 @@ body {
     font-family:'Minecraft Regular';
     font-weight: 400;
     color:white;
-    text-shadow: 3px 3px 0px rgba(0, 0, 0, 1);
+    text-shadow: 3px 3px 2px rgba(0, 0, 0, 1);
     background-image: url(Images/Grass\ Block\ Background.jpg)
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 .card {
@@ -39,6 +45,7 @@ body {
     width: 400px;
     height: 600px;
     background-color: #c6c6c6;
+    border: 2px solid #000000
 }
 
 .card h2 {

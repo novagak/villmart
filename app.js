@@ -146,8 +146,6 @@ function filterByCategory(menu, type) {
   });
 }
 
-// filterByCategory(menu, "food");
-
 function addToCart(item) {
   if (cart[item.name]) {
     // if there is an item within the cart array with this name
@@ -162,12 +160,22 @@ function addToCart(item) {
   return "error";
 }
 
-addToCart({ name: "White Terracotta", price: 1, qty: 1 });
-addToCart({ name: "White Terracotta", price: 1, qty: 1 });
-addToCart({ name: "Barrier Block", price: 1000, qty: 1 });
-addToCart({ name: "Bedroque", price: 750, qty: 1 });
+function inject(item) {
+  const container = document.querySelector(".container");
+  container.insertAdjacentHTML(
+    // tells js to inject element to the container part of the html file
+    "beforeend", //  controls position of injected element
+    `<div class="card">
+      <h2>${item}</h2>
+      <img class="card-image" src="Images/Enchanted Diamond Pickaxe.gif" alt="Enchanted Diamond Pickaxe">
+      <p>10 Emeralds</p>
+      <a class="card-btn" href="#">BUY NOW NOW NOW</a>
+    </div>
+    `,
+  );
+}
 
-console.log(cart);
+menu.forEach((object) => inject(object.name));
 
 // one discount code: h3ro0fth3v1llage (30% discount)
 
@@ -182,5 +190,12 @@ console.log(cart);
 
 // make 1 html card ur happy with, then comment it out
 // select the container
-// forEach on items to inject to screen
-// selecting add cart buttons
+// forEach on items to inject more cards onto screen
+// add event listeners to the buttons
+// return data of card to add to a list
+
+// use the 2 files to understand how to:
+// add eventlisteners to every button (make sure to use classes)
+// check which specific button was clicked
+// how to return a specific property of the card
+// how to use the returned property to add an item to cart
