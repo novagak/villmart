@@ -10,7 +10,7 @@ let menu = [
     price: "1",
   },
   {
-    name: "Cooked Fish",
+    name: "Cooked Cod",
     type: "food",
     price: "1",
   },
@@ -80,12 +80,12 @@ let menu = [
     price: "3",
   },
   {
-    name: "Redstone",
+    name: "Redstone Dust",
     type: "ore",
     price: "2",
   },
   {
-    name: "Iron",
+    name: "Iron Ingot",
     type: "ore",
     price: "2",
   },
@@ -115,12 +115,12 @@ let menu = [
     price: "1",
   },
   {
-    name: "Watermelon Seeds",
+    name: "Melon Seeds",
     type: "crop",
     price: "1",
   },
   {
-    name: "White Terracotta",
+    name: "Grass Block",
     type: "block",
     price: "1",
   },
@@ -130,7 +130,7 @@ let menu = [
     price: "1",
   },
   {
-    name: "White Terracotta",
+    name: "Barrier",
     type: "block",
     price: "1",
   },
@@ -166,16 +166,27 @@ function inject(item) {
     // tells js to inject element to the container part of the html file
     "beforeend", //  controls position of injected element
     `<div class="card">
-      <h2>${item}</h2>
-      <img class="card-image" src="Images/Enchanted Diamond Pickaxe.gif" alt="Enchanted Diamond Pickaxe">
-      <p>10 Emeralds</p>
-      <a class="card-btn" href="#">BUY NOW NOW NOW</a>
+      <h2>${item.name}</h2>
+      <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
+      <p>${item.price} Emerald(s)</p>
+      <a class="card-btn" href="#">Add to Cart</a>
     </div>
     `,
   );
 }
 
-menu.forEach((object) => inject(object.name));
+// menu.forEach((object) => inject(object));
+
+let count = 0;
+
+function getRandomInt(max) {
+  return Math.floor(Math.random() * max);
+}
+
+while (count < menu.length) {
+  inject(menu[getRandomInt(menu.length)]);
+  count++;
+}
 
 // one discount code: h3ro0fth3v1llage (30% discount)
 
