@@ -32,6 +32,24 @@ body {
     
 }
 
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100vh;
+  color: white;
+  background-image:url(Images/3D\ Grass\ Block\ Background.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero h2 {
+    color: #FFFF54;
+    font-size: 3rem;
+}
+
 .container {
     display: flex;
     flex-direction: row;
@@ -75,10 +93,15 @@ body {
     padding: 1.5rem;
     font-size: 20px;
     color: white;
-    background-color: grey;
+    background-color: #808080;
     text-decoration: none;
     border: 2px solid #000000;
     border-radius: 0.5rem;
+    transition: all 0.3s;
+}
+
+.card-btn:hover {
+    background-color: #6e6e6e
 }
 
 /* 
