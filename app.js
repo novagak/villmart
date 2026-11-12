@@ -137,6 +137,7 @@ let menu = [
 ];
 let cart = { total: 0 };
 let count = 0;
+const buttons = [...document.querySelectorAll(".card-btn")];
 
 function filterByCategory(menu, type) {
   menu.forEach((item) => {
@@ -163,13 +164,12 @@ function addToCart(item) {
 function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
-    // tells js to inject element to the container part of the html file
-    "beforeend", //  controls position of injected element
+    "beforeend",
     `<div class="card" data-item="${item.name}">
       <h2>${item.name}</h2>
       <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
       <p>${item.price} Emerald(s)</p>
-      <a class="card-btn" href="#shop#">Add to Cart</a>
+      <button class="card-btn" href="#shop#">Add to Cart</button>
     </div>
     `,
   );
@@ -179,7 +179,6 @@ function getRandomInt(max) {
   return Math.floor(Math.random() * max);
 }
 
-const buttons = [...document.querySelectorAll("a.card-btn")];
 console.log(buttons);
 
 while (count < menu.length) {
