@@ -137,7 +137,6 @@ let menu = [
 ];
 let cart = { total: 0 };
 let count = 0;
-const buttons = [...document.querySelectorAll(".card-btn")];
 
 function filterByCategory(menu, type) {
   menu.forEach((item) => {
@@ -178,12 +177,13 @@ function getRandomInt(max) {
   return Math.floor(Math.random() * max);
 }
 
-console.log(buttons);
-
 while (count < menu.length) {
   inject(menu[getRandomInt(menu.length)]);
   count++;
 }
+
+const buttons = [...document.querySelectorAll(".card-btn")];
+console.log(buttons);
 
 // one discount code: h3ro0fth3v1llage (30% discount)
 
