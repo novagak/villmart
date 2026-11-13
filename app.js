@@ -183,27 +183,15 @@ while (count < menu.length) {
 }
 
 const buttons = [...document.querySelectorAll(".card-btn")];
-console.log(buttons);
 
-// one discount code: h3ro0fth3v1llage (30% discount)
+buttons.forEach((button) => button.addEventListener("click"));
+
+// discount code: h3ro0fth3v1llage (30% discount)
 
 // for cart: items should be in an array instead of an array of objects
-
-/*
-addToCart({name; "Shoes", price: 80, qty: 1})
-console.log(cart);
-*/
-
-// this is faster than an array of objects becasue you can directly index an object as opposed to having to loop through the array
 
 // make 1 html card ur happy with, then comment it out
 // select the container
 // forEach on items to inject more cards onto screen
 // add event listeners to the buttons
 // return data of card to add to a list
-
-// use the 2 files to understand how to:
-// add eventlisteners to every button (make sure to use classes)
-// check which specific button was clicked
-// how to return a specific property of the card
-// how to use the returned property to add an item to cart
