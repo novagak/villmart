@@ -17,6 +17,7 @@ console.log(buttons);
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     console.log(event.target.closest(".card").getAttribute("data-item"));
+    // targets the card the button clicked is attached to and gets the data-item attribute
   }),
 );
 

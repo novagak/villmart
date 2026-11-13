@@ -132,10 +132,10 @@ let menu = [
   {
     name: "Barrier",
     type: "block",
-    price: "1",
+    price: "1000",
   },
 ];
-let cart = { total: 0 };
+let cart = [];
 let count = 0;
 
 function filterByCategory(menu, type) {
@@ -184,7 +184,16 @@ while (count < menu.length) {
 
 const buttons = [...document.querySelectorAll(".card-btn")];
 
-buttons.forEach((button) => button.addEventListener("click"));
+buttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    cart.push(event.target.closest(".card").getAttribute("data-item"));
+    console.log(cart);
+    // find the item in the menu with the same name value as the card clicked
+    // add it to the array
+  }),
+);
+
+console.log(Object.entries(menu[0])[0][1]);
 
 // discount code: h3ro0fth3v1llage (30% discount)
 
