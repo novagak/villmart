@@ -170,8 +170,7 @@ function inject(item) {
       <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
       <p>${item.price} Emerald(s)</p>
       <button class="card-btn" href="#shop#">Add to Cart</button>
-    </div>
-    `,
+    </div>`,
   );
 }
 
