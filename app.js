@@ -135,7 +135,7 @@ let menu = [
     price: "1000",
   },
 ];
-let cart = [];
+let cart = [{ total: 0 }];
 let count = 0;
 
 function filterByCategory(menu, type) {
@@ -186,7 +186,7 @@ const buttons = [...document.querySelectorAll(".card-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    cart.push(event.target.closest(".card").getAttribute("data-item"));
+    cart.push(addToCart(event.target.closest(".card").getAttribute("data-item")));
     console.log(cart);
     // find the item in the menu with the same name value as the card clicked
     // add it to the array
@@ -204,3 +204,5 @@ console.log(Object.entries(menu[0])[0][1]);
 // forEach on items to inject more cards onto screen
 // add event listeners to the buttons
 // return data of card to add to a list
+
+// move the add to cart function into the forEach loop
