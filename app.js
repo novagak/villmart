@@ -135,7 +135,10 @@ let menu = [
     price: "1000",
   },
 ];
-let cart = [{ total: 0 }];
+let cart = {
+  items: [],
+  total: 0,
+};
 let count = 0;
 
 function filterByCategory(menu, type) {
@@ -147,13 +150,14 @@ function filterByCategory(menu, type) {
 }
 
 function addToCart(item) {
-  if (cart[item.name]) {
-    // if there is an item within the cart array with this name
+  if (cart.items[item.name]) {
+    // if there is an item within the cart.items array with this name
     cart[item.name].qty++;
     console.log("item in cart, added 1");
     cart.total += item.price;
   } else {
-    cart[item.name] = item; // creates a key value pair. cart[item.name] is the key, and the value is the object inputted when running the function
+    cart.items[item.name] = item; // creates a key value pair. cart[item.name] is the key, and the value is the object inputted when running the function
+    // the .name part causes the key to be titled "undefined". deleting it results in the key being the same as item
     console.log("item added to cart");
     cart.total += item.price;
   }
@@ -186,14 +190,16 @@ const buttons = [...document.querySelectorAll(".card-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    cart.push(addToCart(event.target.closest(".card").getAttribute("data-item")));
-    console.log(cart);
-    // find the item in the menu with the same name value as the card clicked
-    // add it to the array
+    addToCart(event.target.closest(".card").getAttribute("data-item"));
+    console.log(cart.items);
+    // problem: when first adding an item to a cart, the item doesn't have a "name" property, it's left as undefined
+    // total is set to NaN.
+    // when trying to add another object to the list it errors because it tries adding to the qty value, which isnt established when an item is added for the first time
+    // event.target.closest(".card").getAttribute("data-item")
   }),
 );
 
-console.log(Object.entries(menu[0])[0][1]);
+// console.log(Object.entries(menu[0])[0][1]);
 
 // discount code: h3ro0fth3v1llage (30% discount)
 
