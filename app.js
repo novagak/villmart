@@ -136,7 +136,6 @@ let menu = [
   },
 ];
 let cart = {
-  items: [],
   total: 0,
 };
 let count = 0;
@@ -150,13 +149,12 @@ function filterByCategory(menu, type) {
 }
 
 function addToCart(item) {
-  if (cart.items[item.name]) {
-    // if there is an item within the cart.items array with this name
-    cart[item.name].qty++;
+  if (cart[item.name]) {
+    // cart[item.name].qty++;
     console.log("item in cart, added 1");
     cart.total += item.price;
   } else {
-    cart.items[item] = item; // creates a key value pair. cart[item.name] is the key, and the value is the object inputted when running the function
+    cart[item.name] = item; // need to create a property here
     // the .name part causes the key to be titled "undefined". deleting it results in the key being the same as item
     console.log("item added to cart");
     cart.total += item.price;
@@ -190,11 +188,8 @@ const buttons = [...document.querySelectorAll(".card-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    addToCart(event.target.closest(".card").getAttribute("data-item"));
-    console.log(cart.items);
-    // problem: when first adding an item to a cart, the item doesn't have a "name" property, it's left as undefined
-    // total is set to NaN.
-    // when trying to add another object to the list it errors because it tries adding to the qty value, which isnt established when an item is added for the first time
+    addToCart(event.target.closest(".card").getAttribute("data-item")); // returns a string, not an object
+    console.log(cart);
     // event.target.closest(".card").getAttribute("data-item")
   }),
 );
@@ -203,12 +198,11 @@ buttons.forEach((button) =>
 
 // discount code: h3ro0fth3v1llage (30% discount)
 
-// for cart: items should be in an array instead of an array of objects
+/*
+cart: {
+  card: {awdasdawd} addToCart checks if the cart.card property exists, if not it will add the property
+  soda: {awdasdawd}
+}
+*/
 
-// make 1 html card ur happy with, then comment it out
-// select the container
-// forEach on items to inject more cards onto screen
-// add event listeners to the buttons
-// return data of card to add to a list
-
-// move the add to cart function into the forEach loop
+// the item being added to the cart should be a property of the cart object itself (as above). the value of the key-value pair should also be an object, containing the
