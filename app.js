@@ -156,7 +156,7 @@ function addToCart(item) {
     console.log("item in cart, added 1");
     cart.total += item.price;
   } else {
-    cart.items[item.name] = item; // creates a key value pair. cart[item.name] is the key, and the value is the object inputted when running the function
+    cart.items[item] = item; // creates a key value pair. cart[item.name] is the key, and the value is the object inputted when running the function
     // the .name part causes the key to be titled "undefined". deleting it results in the key being the same as item
     console.log("item added to cart");
     cart.total += item.price;
