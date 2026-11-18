@@ -2,137 +2,137 @@ let menu = [
   {
     name: "Bread",
     type: "food",
-    price: "1",
+    price: 1,
   },
   {
     name: "Pumpkin Pie",
     type: "food",
-    price: "1",
+    price: 1,
   },
   {
     name: "Cooked Cod",
     type: "food",
-    price: "1",
+    price: 1,
   },
   {
     name: "Diamond Sword",
     type: "weapon",
-    price: "8",
+    price: 8,
   },
   {
     name: "Bow",
     type: "weapon",
-    price: "4",
+    price: 4,
   },
   {
     name: "Crossbow",
     type: "weapon",
-    price: "6",
+    price: 6,
   },
   {
     name: "Iron Pickaxe",
     type: "tool",
-    price: "5",
+    price: 5,
   },
   {
     name: "Flint and Steel",
     type: "tool",
-    price: "3",
+    price: 3,
   },
   {
     name: "Diamond Axe",
     type: ["tool", "weapon"],
-    price: "6",
+    price: 6,
   },
   {
     name: "Leather Boots",
     type: "armor",
-    price: "2",
+    price: 2,
   },
   {
     name: "Chainmail Chestplate",
     type: "armor",
-    price: "4",
+    price: 4,
   },
   {
     name: "Diamond Helmet",
     type: "armor",
-    price: "6",
+    price: 6,
   },
   {
     name: "Mending",
     type: "enchantment",
-    price: "10",
+    price: 10,
   },
   {
     name: "Sharpness II",
     type: "enchantment",
-    price: "8",
+    price: 8,
   },
   {
     name: "Power IV",
     type: "enchantment",
-    price: "7",
+    price: 7,
   },
   {
     name: "Lapis Lazuli",
     type: "ore",
-    price: "3",
+    price: 3,
   },
   {
     name: "Redstone Dust",
     type: "ore",
-    price: "2",
+    price: 2,
   },
   {
     name: "Iron Ingot",
     type: "ore",
-    price: "2",
+    price: 2,
   },
   {
     name: "Paper",
     type: "resource",
-    price: "1",
+    price: 1,
   },
   {
     name: "Gunpowder",
     type: "resource",
-    price: "1",
+    price: 1,
   },
   {
     name: "Spider Eye",
     type: "resource",
-    price: "1",
+    price: 1,
   },
   {
     name: "Carrot",
     type: ["crop", "food"],
-    price: "1",
+    price: 1,
   },
   {
     name: "Potato",
     type: ["crop", "food"],
-    price: "1",
+    price: 1,
   },
   {
     name: "Melon Seeds",
     type: "crop",
-    price: "1",
+    price: 1,
   },
   {
     name: "Grass Block",
     type: "block",
-    price: "1",
+    price: 1,
   },
   {
     name: "Stone",
     type: "block",
-    price: "1",
+    price: 1,
   },
   {
     name: "Barrier",
     type: "block",
-    price: "1000",
+    price: 1000,
   },
 ];
 let cart = {
@@ -148,7 +148,21 @@ function filterByCategory(menu, type) {
   });
 }
 
-function addToCart(item) {
+function addToCart(item) { // this function assumes that the input will always be the name of the card attached to the button you clicked
+  if (cart[item.name]) {
+    cart[item.name].qty++;
+    console.log("item in cart, added 1")
+    cart.total += cart[item.name].price;
+  } else {
+    // use cart.find to check if item is in the name section of the object
+    // if it is, set the entire object equal to a variable
+    // work from there
+
+    // look up how .find works, (element) is a param and .find applies that arrow function to every item in the list
+  }
+}
+
+/* function addToCart(item) {
   if (cart[item.name]) {
     // cart[item.name].qty++;
     console.log("item in cart, added 1");
@@ -159,8 +173,7 @@ function addToCart(item) {
     console.log("item added to cart");
     cart.total += item.price;
   }
-  return "error";
-}
+} */
 
 function inject(item) {
   const container = document.querySelector(".container");
@@ -188,7 +201,7 @@ const buttons = [...document.querySelectorAll(".card-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    addToCart(event.target.closest(".card").getAttribute("data-item")); // returns a string, not an object
+    addToCart(event.target.closest(".card").getAttribute("data-item")); // returns a string, not an object.
     console.log(cart);
     // event.target.closest(".card").getAttribute("data-item")
   }),
