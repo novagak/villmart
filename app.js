@@ -148,32 +148,21 @@ function filterByCategory(menu, type) {
   });
 }
 
-function addToCart(item) { // this function assumes that the input will always be the name of the card attached to the button you clicked
-  if (cart[item.name]) {
-    cart[item.name].qty++;
-    console.log("item in cart, added 1")
-    cart.total += cart[item.name].price;
+function addToCart(item) {
+  // this function assumes that it will only be used when buttons are pressed on the website, not when its initialized in the file
+  if (cart[item]) {
+    cart[item].qty++;
+    cart.total += cart[item].price;
+    console.log("item in cart, added 1");
+    console.log(cart);
   } else {
-    // use cart.find to check if item is in the name section of the object
-    // if it is, set the entire object equal to a variable
-    // work from there
-
-    // look up how .find works, (element) is a param and .find applies that arrow function to every item in the list
+    found = menu.find((element) => (element.name = item));
+    cart[item] = { qty: 1, price: found.price }; // the price isnt correct, its a problem with the found variable
+    cart.total += cart[item].price; // fix later
+    console.log("item added to cart");
+    console.log(cart);
   }
 }
-
-/* function addToCart(item) {
-  if (cart[item.name]) {
-    // cart[item.name].qty++;
-    console.log("item in cart, added 1");
-    cart.total += item.price;
-  } else {
-    cart[item.name] = item; // need to create a property here
-    // the .name part causes the key to be titled "undefined". deleting it results in the key being the same as item
-    console.log("item added to cart");
-    cart.total += item.price;
-  }
-} */
 
 function inject(item) {
   const container = document.querySelector(".container");
@@ -192,7 +181,11 @@ function getRandomInt(max) {
   return Math.floor(Math.random() * max);
 }
 
-while (count < menu.length) {
+function showCart() {
+  document.querySelector(".pop").style.display = "flex";
+}
+
+while (count < menu.length + 1) {
   inject(menu[getRandomInt(menu.length)]);
   count++;
 }
@@ -202,20 +195,12 @@ const buttons = [...document.querySelectorAll(".card-btn")];
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     addToCart(event.target.closest(".card").getAttribute("data-item")); // returns a string, not an object.
-    console.log(cart);
     // event.target.closest(".card").getAttribute("data-item")
   }),
 );
 
-// console.log(Object.entries(menu[0])[0][1]);
-
 // discount code: h3ro0fth3v1llage (30% discount)
 
-/*
-cart: {
-  card: {awdasdawd} addToCart checks if the cart.card property exists, if not it will add the property
-  soda: {awdasdawd}
-}
-*/
-
-// the item being added to the cart should be a property of the cart object itself (as above). the value of the key-value pair should also be an object, containing the
+// add a flex box inbetween the price and add to cart button. this will contain + and - buttons, as well as text that displays quantity. when adding to cart, it should show
+// at the navbar on top (reference html ideas), there should be a check out button that causes a pop up to display in the center of the screen, no matter where you are on the page. it should also darken the background.
+// the box itself should have an x to remove it on the top right, a list displaying all items (maybe like minecraft, where its in a grid inventory and hovering over it displays the item stats) and a check out button (doesnt have to do anything)

@@ -38,6 +38,7 @@ body {
   align-items: center;
   text-align: center;
   height: 100vh;
+  margin-bottom: 1rem;
   color: white;
   background-image:url(Images/3D\ Grass\ Block\ Background.jpg);
   background-size: cover;
@@ -106,9 +107,13 @@ body {
     background-color: #6e6e6e
 }
 
-/* 
-make 1 html card ur happy with, then comment it out
-select the container
-forEach on items to inject to screen
-selecting add cart buttons
-*/
+.pop {
+  display: none; /* makes the card not appear. when the showCart(); function is triggered, it changes the display to a flex so it shows up on screen.*/
+  width: 500px;
+  height: 500px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: red;
+  transform: translate(-50%, -50%);
+}
