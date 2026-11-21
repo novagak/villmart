@@ -185,7 +185,7 @@ function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
 
-while (count < menu.length + 1) {
+while (count < menu.length) {
   inject(menu[getRandomInt(menu.length)]);
   count++;
 }

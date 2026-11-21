@@ -32,12 +32,40 @@ body {
     
 }
 
+.navbar ul {
+    list-style-type: none;
+    background-color:rgb(0, 5, 44);
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+    height: 5vh;
+    background-image: 
+        linear-gradient(rgba(105, 105, 105, 0.8), rgba(179, 179, 179, 0.8)),
+        url(Images/3D\ Grass\ Block\ Background.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 3vh;
+    padding: 1rem;
+    display: block;
+    text-align: center;
+}
+
+.navbar li {
+    float: left;   
+}
+
 .hero {
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  height: 100vh;
+  height: 95vh;
   margin-bottom: 1rem;
   color: white;
   background-image:url(Images/3D\ Grass\ Block\ Background.jpg);
