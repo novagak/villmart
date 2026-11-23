@@ -219,3 +219,4 @@ buttons.forEach((button) =>
 // add stock to items, items cant be purchased more than there is in stock
 // fix total price
 // remove from cart
+// figure out how to display only one of each item
