@@ -139,6 +139,7 @@ let cart = {
   total: 0,
 };
 let count = 0;
+let bulk = 1;
 
 function filterByCategory(menu, type) {
   menu.forEach((item) => {
@@ -174,7 +175,7 @@ function inject(item) {
       <p>${item.price} Emerald(s)</p>
       <div class="card-bulk">
         <button class="card-bulk-btn">-</button>
-        <p>1</p>
+        <p>${bulk}</p>
         <button class="card-bulk-btn">+</button>
       </div>
       <button class="card-btn" href="#shop#">Add to Cart</button>
@@ -190,33 +191,40 @@ function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
 
+function hideCart() {
+  document.querySelector(".pop").style.display = "none";
+}
+
 while (count < menu.length) {
   inject(menu[getRandomInt(menu.length)]);
   count++;
 }
 
 const buttons = [...document.querySelectorAll(".card-btn")];
+const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
+const cartButton = document.getElementById("cart");
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     addToCart(event.target.closest(".card").getAttribute("data-item")); // returns a string, not an object.
-    // event.target.closest(".card").getAttribute("data-item")
   }),
 );
 
+bulkButtons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    if (button.textContent === "+") {
+      bulk++;
+    } else {
+      bulk--;
+    }
+  if (bulk < 0) {
+    bulk = 0
+  }
+  console.log(bulk);
+  })
+)
+
+cartButton.addEventListener("click", function (event) {
+  showCart();
+})
 // discount code: h3ro0fth3v1llage (30% discount)
-
-// add a flex box inbetween the price and add to cart button. this will contain + and - buttons, as well as text that displays quantity. when adding to cart, it should show
-// at the navbar on top (reference html ideas), there should be a check out button that causes a pop up to display in the center of the screen, no matter where you are on the page. it should also darken the background.
-// the box itself should have an x to remove it on the top right, a list displaying all items (maybe like minecraft, where its in a grid inventory and hovering over it displays the item stats) and a check out button (doesnt have to do anything)
-
-// consolidate all ideas on html and js file
-
-// figure out how to make number the bulk buy section increase / decrease
-// figure out how to display the pop-up, then make it display all items in cart (not as the object, organized). come up with a possible layout
-// figure out how to do the discount code
-// filter items
-// add stock to items, items cant be purchased more than there is in stock
-// fix total price
-// remove from cart
-// figure out how to display only one of each item

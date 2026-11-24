@@ -40,7 +40,7 @@ body {
     overflow: hidden;
     height: 6vh;
     background-image: 
-        linear-gradient(rgba(105, 105, 105, 0.8), rgba(179, 179, 179, 0.8)),
+        linear-gradient(rgba(0, 66, 0, 0.8), rgba(0, 216, 0, 0.8)),
         url(Images/3D\ Grass\ Block\ Background.jpg);
     background-size: cover;
     background-position: center;
