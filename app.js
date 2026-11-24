@@ -189,6 +189,16 @@ function getRandomInt(max) {
 
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
+  let cartDisplay = document.querySelector(".pop-cart");
+  cartDisplay.innerHTML = "";
+  menu.forEach((item) =>
+    cartDisplay.insertAdjacentHTML(
+      "beforeend",
+      `
+    <li>item 1</li>
+    `,
+    ),
+  ); // maybe instead of injecting an entire list with items already on it, the list has a class and the function injects individual items? this could allow for use of a for loop
 }
 
 function hideCart() {
@@ -202,7 +212,6 @@ while (count < menu.length) {
 
 const buttons = [...document.querySelectorAll(".card-btn")];
 const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
-const cartButton = document.getElementById("cart");
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
@@ -217,14 +226,18 @@ bulkButtons.forEach((button) =>
     } else {
       bulk--;
     }
-  if (bulk < 0) {
-    bulk = 0
-  }
-  console.log(bulk);
-  })
-)
+    if (bulk < 1) {
+      bulk = 1;
+    }
+    console.log(bulk);
+  }),
+);
 
-cartButton.addEventListener("click", function (event) {
+document.getElementById("cart").addEventListener("click", function (event) {
   showCart();
-})
+});
+
+document.getElementById("cancel").addEventListener("click", function (event) {
+  hideCart();
+});
 // discount code: h3ro0fth3v1llage (30% discount)
