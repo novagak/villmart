@@ -40,7 +40,7 @@ body {
     overflow: hidden;
     height: 6vh;
     background-image: 
-        linear-gradient(rgba(0, 66, 0, 0.8), rgba(0, 216, 0, 0.8)),
+        linear-gradient(rgba(0, 66, 0, 0.65), rgba(0, 216, 0, 0.65)),
         url(Images/3D\ Grass\ Block\ Background.jpg);
     background-size: cover;
     background-position: center;
@@ -52,8 +52,14 @@ body {
     text-decoration: none;
     font-size: 3vh;
     padding: 1rem;
+    margin-left: 1rem;
     display: block;
     text-align: center;
+    transition: all 0.3s;
+}
+
+.navbar a:hover {
+    color:#FFFF54
 }
 
 .navbar li {
@@ -161,9 +167,10 @@ body {
 }
 
 .pop {
-    display: flex; /* makes the card not appear. when the showCart(); function is triggered, it changes the display to a flex so it shows up on screen.*/
+    display: none; /* makes the card not appear. when the showCart(); function is triggered, it changes the display to a flex so it shows up on screen.*/
     flex-direction: column;
     justify-content: space-evenly;
+    align-items: center;
     width: 1000px;
     height: 800px;
     position: absolute;
@@ -215,5 +222,19 @@ body {
 }
 
 .pop-cart li {
-    font-size: 2vh;
+    font-size: 2.5vh;
+    text-align: center;
+}
+
+.pop #checkout {
+    width: 25px;
+    font-family: 'Minecraft Regular';
+    font-size: 20px;
+    text-shadow: 3px 3px 2px rgba(0, 0, 0, 1);
+    color: white;
+    background-color: #808080;
+    text-decoration: none;
+    border: 2px solid #000000;
+    border-radius: 0.3rem;
+    transition: all 0.3s;
 }

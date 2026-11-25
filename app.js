@@ -178,7 +178,7 @@ function inject(item) {
         <p>${bulk}</p>
         <button class="card-bulk-btn">+</button>
       </div>
-      <button class="card-btn" href="#shop#">Add to Cart</button>
+      <button class="card-btn" href="#shop#">Add to Cart!</button>
     </div>`,
   );
 }
@@ -191,14 +191,14 @@ function showCart() {
   document.querySelector(".pop").style.display = "flex";
   let cartDisplay = document.querySelector(".pop-cart");
   cartDisplay.innerHTML = "";
-  menu.forEach((item) =>
+  Object.keys(cart).forEach((item) =>
     cartDisplay.insertAdjacentHTML(
       "beforeend",
       `
-    <li>item 1</li>
+    <li>${item} x${item.qty}</li>
     `,
     ),
-  ); // maybe instead of injecting an entire list with items already on it, the list has a class and the function injects individual items? this could allow for use of a for loop
+  ); //
 }
 
 function hideCart() {
@@ -241,3 +241,7 @@ document.getElementById("cancel").addEventListener("click", function (event) {
   hideCart();
 });
 // discount code: h3ro0fth3v1llage (30% discount)
+
+// how to do randomized splash text
+// how to assign a unique bulk variable to each card
+// how to update the
