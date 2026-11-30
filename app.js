@@ -191,6 +191,9 @@ function showCart() {
   document.querySelector(".pop").style.display = "flex";
   let cartDisplay = document.querySelector(".pop-cart");
   cartDisplay.innerHTML = "";
+  if (item = "total") {
+    console.log("hi");
+  }
   Object.keys(cart).forEach((item) =>
     cartDisplay.insertAdjacentHTML(
       "beforeend",
@@ -198,7 +201,7 @@ function showCart() {
     <li>${item} x${item.qty}</li>
     `,
     ),
-  ); //
+  );
 }
 
 function hideCart() {
