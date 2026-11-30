@@ -72,7 +72,7 @@ body {
   align-items: center;
   text-align: center;
   height: 95vh;
-  margin-bottom: 1rem;
+  margin-bottom: 1vh;
   color: white;
   background-image:url(Images/3D\ Grass\ Block\ Background.jpg);
   background-size: cover;
@@ -83,6 +83,19 @@ body {
 .hero h2 {
     color: #FFFF54;
     font-size: 3rem;
+}
+
+.filters {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-image: url(Images/Iron\ Block\ Texture.webp);
+    background-size: 2.5%;
+    height: 10vh;
+    padding: 2vh;
+    margin-bottom: 1vh;
+    color:#000000;
+    text-shadow: 3px 3px 2px rgb(255, 255, 255);
 }
 
 .container {

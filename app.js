@@ -1,137 +1,137 @@
 let menu = [
   {
     name: "Bread",
-    type: "food",
+    category: "food",
     price: 1,
   },
   {
     name: "Pumpkin Pie",
-    type: "food",
+    category: "food",
     price: 1,
   },
   {
     name: "Cooked Cod",
-    type: "food",
+    category: "food",
     price: 1,
   },
   {
     name: "Diamond Sword",
-    type: "weapon",
+    category: "weapon",
     price: 8,
   },
   {
     name: "Bow",
-    type: "weapon",
+    category: "weapon",
     price: 4,
   },
   {
     name: "Crossbow",
-    type: "weapon",
+    category: "weapon",
     price: 6,
   },
   {
     name: "Iron Pickaxe",
-    type: "tool",
+    category: "tool",
     price: 5,
   },
   {
     name: "Flint and Steel",
-    type: "tool",
+    category: "tool",
     price: 3,
   },
   {
     name: "Diamond Axe",
-    type: ["tool", "weapon"],
+    category: ["tool", "weapon"],
     price: 6,
   },
   {
     name: "Leather Boots",
-    type: "armor",
+    category: "armor",
     price: 2,
   },
   {
     name: "Chainmail Chestplate",
-    type: "armor",
+    category: "armor",
     price: 4,
   },
   {
     name: "Diamond Helmet",
-    type: "armor",
+    category: "armor",
     price: 6,
   },
   {
     name: "Mending",
-    type: "enchantment",
+    category: "enchantment",
     price: 10,
   },
   {
     name: "Sharpness II",
-    type: "enchantment",
+    category: "enchantment",
     price: 8,
   },
   {
     name: "Power IV",
-    type: "enchantment",
+    category: "enchantment",
     price: 7,
   },
   {
     name: "Lapis Lazuli",
-    type: "ore",
+    category: "ore",
     price: 3,
   },
   {
     name: "Redstone Dust",
-    type: "ore",
+    category: "ore",
     price: 2,
   },
   {
     name: "Iron Ingot",
-    type: "ore",
+    category: "ore",
     price: 2,
   },
   {
     name: "Paper",
-    type: "resource",
+    category: "resource",
     price: 1,
   },
   {
     name: "Gunpowder",
-    type: "resource",
+    category: "resource",
     price: 1,
   },
   {
     name: "Spider Eye",
-    type: "resource",
+    category: "resource",
     price: 1,
   },
   {
     name: "Carrot",
-    type: ["crop", "food"],
+    category: ["crop", "food"],
     price: 1,
   },
   {
     name: "Potato",
-    type: ["crop", "food"],
+    category: ["crop", "food"],
     price: 1,
   },
   {
     name: "Melon Seeds",
-    type: "crop",
+    category: "crop",
     price: 1,
   },
   {
     name: "Grass Block",
-    type: "block",
+    category: "block",
     price: 1,
   },
   {
     name: "Stone",
-    type: "block",
+    category: "block",
     price: 1,
   },
   {
     name: "Barrier",
-    type: "block",
+    category: "block",
     price: 1000,
   },
 ];
@@ -141,13 +141,13 @@ let cart = {
 let count = 0;
 let bulk = 1;
 
-function filterByCategory(menu, type) {
+/* function filterByCategory(menu, category) {
   menu.forEach((item) => {
-    if (item.type.includes(type)) {
+    if (item.category.includes(category)) {
       console.log(item.name);
     }
   });
-}
+} */
 
 function addToCart(item) {
   // this function assumes that it will only be used when buttons are pressed on the website, not when its initialized in the file
@@ -169,7 +169,7 @@ function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card" data-item="${item.name}">
+    `<div class="card" data-item="${item.name}" data-category="${item.category}">
       <h2>${item.name}</h2>
       <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
       <p>${item.price} Emerald(s)</p>
@@ -191,7 +191,7 @@ function showCart() {
   document.querySelector(".pop").style.display = "flex";
   let cartDisplay = document.querySelector(".pop-cart");
   cartDisplay.innerHTML = "";
-  if (item = "total") {
+  if ((item = "total")) {
     console.log("hi");
   }
   Object.keys(cart).forEach((item) =>
@@ -208,7 +208,7 @@ function hideCart() {
   document.querySelector(".pop").style.display = "none";
 }
 
-while (count < menu.length) {
+while (count < menu.length * 2) {
   inject(menu[getRandomInt(menu.length)]);
   count++;
 }
@@ -243,3 +243,16 @@ document.getElementById("cart").addEventListener("click", function (event) {
 document.getElementById("cancel").addEventListener("click", function (event) {
   hideCart();
 });
+
+function filterByCat(category) {
+  document.querySelectorAll(".cards").forEach((card) => {
+    // looks at every card injected
+    let cardCat = card.getAttribute("data-category"); // looks specifically at the data-category
+    console.log(cardCat);
+    if (category === cardCat) {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}

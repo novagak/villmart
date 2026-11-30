@@ -141,3 +141,22 @@ let cart = {
   items: [],
   total: 0,
 };
+
+/* 
+dumb way to filter whats on screen:
+  you could delete all cards on the screen and run a different version of the inject function that only pastes
+
+smart way to filter:
+  add another piece of data to the card named <type-category>, whos value is equal to the type listed in the menu
+
+function filterByCat(category) {
+  document.querySelectorAll(".cards").forEach((card) => {
+    let cardCat = card.getAttribute("data-category"); check the data-category variable on the html card
+    if (category === cardCat) {
+    card.style.display = "flex"
+    } else {
+      card.style.display = "none"
+      }
+    })
+}
+*/
