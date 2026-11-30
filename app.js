@@ -218,7 +218,7 @@ const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    addToCart(event.target.closest(".card").getAttribute("data-item")); // returns a string, not an object.
+    addToCart(event.target.closest(".card").getAttribute("data-item"));
   }),
 );
 
@@ -243,8 +243,3 @@ document.getElementById("cart").addEventListener("click", function (event) {
 document.getElementById("cancel").addEventListener("click", function (event) {
   hideCart();
 });
-// discount code: h3ro0fth3v1llage (30% discount)
-
-// how to do randomized splash text
-// how to assign a unique bulk variable to each card
-// how to update the
