@@ -72,7 +72,6 @@ body {
   align-items: center;
   text-align: center;
   height: 95vh;
-  margin-bottom: 1vh;
   color: white;
   background-image:url(Images/3D\ Grass\ Block\ Background.jpg);
   background-size: cover;
@@ -86,8 +85,8 @@ body {
 }
 
 .filters {
-    display: none;
-    justify-content: center;
+    display: flex;
+    justify-content: space-evenly;
     align-items: center;
     background-image: url(Images/Iron\ Block\ Texture.webp);
     background-size: 2.5%;
@@ -96,6 +95,20 @@ body {
     margin-bottom: 1vh;
     color:#000000;
     text-shadow: 3px 3px 2px rgb(255, 255, 255);
+}
+
+.filters-btn {
+    height: 4rem;
+    padding: 0.5rem;
+    font-family: 'Minecraft Regular';
+    font-size: 20px;
+    text-shadow: 3px 3px 2px rgba(0, 0, 0, 1);
+    color: white;
+    background-color: #808080;
+    text-decoration: none;
+    border: 2px solid #000000;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
 }
 
 .container {

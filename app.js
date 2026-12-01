@@ -215,6 +215,7 @@ while (count < menu.length * 2) {
 
 const buttons = [...document.querySelectorAll(".card-btn")];
 const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
+const filterButtons = [...document.querySelectorAll(".filters-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
@@ -236,6 +237,12 @@ bulkButtons.forEach((button) =>
   }),
 );
 
+filterButtons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    console.log("i work");
+  }),
+);
+
 document.getElementById("cart").addEventListener("click", function (event) {
   showCart();
 });
@@ -245,14 +252,14 @@ document.getElementById("cancel").addEventListener("click", function (event) {
 });
 
 function filterByCat(category) {
+  // set category equal to a piece of data in the filter button, so it checks if what the button is searching for is equal to the data in the card. the piece of data would manifest as another custom "data-category"
   document.querySelectorAll(".cards").forEach((card) => {
-    // looks at every card injected
     let cardCat = card.getAttribute("data-category"); // looks specifically at the data-category
-    console.log(cardCat);
+
     if (category === cardCat) {
-      card.style.display = "flex";
+      console.log(cardCat);
     } else {
-      card.style.display = "none";
+      console.log(cardCat);
     }
   });
 }
