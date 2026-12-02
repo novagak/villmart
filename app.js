@@ -149,6 +149,25 @@ let bulk = 1;
   });
 } */
 
+function inject(item) {
+  const container = document.querySelector(".container");
+  container.insertAdjacentHTML(
+    "beforeend",
+    `<div class="card" data-item="${item.name}" data-category="${item.category}">
+      <h2>${item.name}</h2>
+      <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
+      <p>${item.price} Emerald(s)</p>
+      <p>Stock: 16/29</p>
+      <button class="card-btn" href="#shop#">Add to Cart!</button>
+    </div>`,
+  );
+}
+
+while (count < menu.length * 2) {
+  inject(menu[getRandomInt(menu.length)]);
+  count++;
+}
+
 function addToCart(item) {
   // this function assumes that it will only be used when buttons are pressed on the website, not when its initialized in the file
   if (cart[item]) {
@@ -165,22 +184,15 @@ function addToCart(item) {
   }
 }
 
-function inject(item) {
-  const container = document.querySelector(".container");
-  container.insertAdjacentHTML(
-    "beforeend",
-    `<div class="card" data-item="${item.name}" data-category="${item.category}">
-      <h2>${item.name}</h2>
-      <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
-      <p>${item.price} Emerald(s)</p>
-      <div class="card-bulk">
-        <button class="card-bulk-btn">-</button>
-        <p>${bulk}</p>
-        <button class="card-bulk-btn">+</button>
-      </div>
-      <button class="card-btn" href="#shop#">Add to Cart!</button>
-    </div>`,
-  );
+function filterByCat(category) {
+  document.querySelectorAll(".cards").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if ((category = cardCat)) {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
+  });
 }
 
 function getRandomInt(max) {
@@ -191,9 +203,7 @@ function showCart() {
   document.querySelector(".pop").style.display = "flex";
   let cartDisplay = document.querySelector(".pop-cart");
   cartDisplay.innerHTML = "";
-  if ((item = "total")) {
-    console.log("hi");
-  }
+  console.log("viewing cart");
   Object.keys(cart).forEach((item) =>
     cartDisplay.insertAdjacentHTML(
       "beforeend",
@@ -205,17 +215,13 @@ function showCart() {
 }
 
 function hideCart() {
+  console.log("exiting cart");
   document.querySelector(".pop").style.display = "none";
-}
-
-while (count < menu.length * 2) {
-  inject(menu[getRandomInt(menu.length)]);
-  count++;
 }
 
 const buttons = [...document.querySelectorAll(".card-btn")];
 const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
-const filterButtons = [...document.querySelectorAll(".filters-btn")];
+const filterButtons = [...document.querySelectorAll(".menu-filters-btn")];
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
@@ -239,7 +245,8 @@ bulkButtons.forEach((button) =>
 
 filterButtons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    console.log("i work");
+    console.log(`now showing you ${button.id}`);
+    filterByCat(`${button.id}`);
   }),
 );
 
@@ -251,15 +258,10 @@ document.getElementById("cancel").addEventListener("click", function (event) {
   hideCart();
 });
 
-function filterByCat(category) {
-  // set category equal to a piece of data in the filter button, so it checks if what the button is searching for is equal to the data in the card. the piece of data would manifest as another custom "data-category"
-  document.querySelectorAll(".cards").forEach((card) => {
-    let cardCat = card.getAttribute("data-category"); // looks specifically at the data-category
-
-    if (category === cardCat) {
-      console.log(cardCat);
-    } else {
-      console.log(cardCat);
-    }
-  });
-}
+/* 
+filterButtons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    filterByCat(`${button.id}`)
+  }),
+); 
+*/

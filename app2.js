@@ -160,3 +160,8 @@ function filterByCat(category) {
     })
 }
 */
+
+let items = ["apple", "banana", "sengun"];
+items.splice(1, 1); // this can be used to remove items from the cart as long as you know the index of the item.
+// first variable is index / position in cart, second is how many you want to remove
+console.log(items);

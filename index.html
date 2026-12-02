@@ -9,7 +9,7 @@
 <body>
     <nav class="navbar">
         <ul>
-            <li><a href="#shop">Buy Now!</a></li>
+            <li><a href="#menu">Shop Now!</a></li>
             <li><a href="#" id="cart">View Cart</a></li>
         </ul>
     </nav>
@@ -19,17 +19,24 @@
             <h2 class="hero-splash-text">Scroll down to find the good stuff!</h2>
         </div>
     </section>
-    <div class="filters">
-        <h2>bulk (this should probably be a flexbox)</h2>
-        <button class="filters-btn">Food</button>
-        <button class="filters-btn">Weapons</button>
-        <button class="filters-btn">Tools</button>
-        <button class="filters-btn">Armors</button>
-        <button class="filters-btn">Enchantments</button>
-        <button class="filters-btn">Ores</button>
-        <button class="filters-btn">Resources</button>
-        <button class="filters-btn">Crops</button>
-        <button class="filters-btn">Blocks</button>
+    <div class="menu" id="menu">
+        <div class="menu-bulk">
+            <button class="menu-bulk-btn">-</button>
+            <p>${bulk}</p>
+            <button class="menu-bulk-btn">+</button>
+        </div>
+        <div class="menu-filters">
+            <button class="menu-filters-btn" id="everything">All</button>
+            <button class="menu-filters-btn" id="food">Food</button>
+            <button class="menu-filters-btn" id="weapon">Weapons</button>
+            <button class="menu-filters-btn" id="tool">Tools</button>
+            <button class="menu-filters-btn" id="armor">Armors</button>
+            <button class="menu-filters-btn" id="enchantment">Enchantments</button>
+            <button class="menu-filters-btn" id="ore">Ores</button>
+            <button class="menu-filters-btn" id="resource">Resources</button>
+            <button class="menu-filters-btn" id="crop">Crops</button>
+            <button class="menu-filters-btn" id="block">Blocks</button>
+        </div>
     </div>
     <div class="container" id="shop">
         <!--
