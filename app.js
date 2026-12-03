@@ -202,16 +202,26 @@ function getRandomInt(max) {
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
   let cartDisplay = document.querySelector(".pop-cart");
-  cartDisplay.innerHTML = "";
-  console.log("viewing cart");
-  Object.keys(cart).forEach((item) =>
-    cartDisplay.insertAdjacentHTML(
-      "beforeend",
-      `
-    <li>${item} x${item.qty}</li>
-    `,
-    ),
-  );
+  cartDisplay.textContent = "";
+  console.log("viewing cart"); // maybe the if statement enlarges the total or makes it come last
+  Object.entries(cart).forEach((item) => {
+    if ((item[0] = "total")) {
+      // for some reason now every object name is total and the price is an object
+      cartDisplay.insertAdjacentHTML(
+        "beforeend",
+        `
+      <li>Total: ${item[1]} Emeralds</li>
+      `,
+      );
+    } else {
+      cartDisplay.insertAdjacentHTML(
+        "beforeend",
+        `
+      <li>${item[0]} x${item[1].qty} (${item[1].price} Emeralds)</li>
+      `,
+      );
+    }
+  });
 }
 
 function hideCart() {

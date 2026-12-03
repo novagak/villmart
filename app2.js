@@ -165,3 +165,27 @@ let items = ["apple", "banana", "sengun"];
 items.splice(1, 1); // this can be used to remove items from the cart as long as you know the index of the item.
 // first variable is index / position in cart, second is how many you want to remove
 console.log(items);
+
+function showCart() {
+  document.querySelector(".pop").style.display = "flex";
+  let cartDisplay = document.querySelector(".pop-cart");
+  cartDisplay.innerHTML = ""; // change this to .textContent when fixed
+  console.log("viewing cart"); // add an if statement that checks if the value is total or an item, maybe the if statement enlarges the total or makes it come last
+  Object.entries(cart).forEach((item) => {
+    if ((item[0] = "total")) {
+      cartDisplay.insertAdjacentHTML(
+        "beforeend",
+        `
+      <li>Total: ${item[1]} Emeralds)</li>
+      `,
+      );
+    } else {
+      cartDisplay.insertAdjacentHTML(
+        "beforeend",
+        `
+      <li>${item[0]} x${item[1].qty} (${item[1].price} Emeralds)</li>
+      `,
+      );
+    }
+  });
+}

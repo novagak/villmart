@@ -216,7 +216,7 @@ body {
 }
 
 .pop {
-    display: none; /* makes the card not appear. when the showCart(); function is triggered, it changes the display to a flex so it shows up on screen.*/
+    display: flex; /* makes the card not appear. when the showCart(); function is triggered, it changes the display to a flex so it shows up on screen.*/
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
@@ -231,7 +231,7 @@ body {
 }
 
 .pop-top {
-    display: flex; /* makes the card not appear. when the showCart(); function is triggered, it changes the display to a flex so it shows up on screen.*/
+    display: flex;
     flex-direction: row;
     justify-content: space-between;
     width: 1000px;
