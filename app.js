@@ -140,7 +140,7 @@ let cart = {
 };
 let count = 0;
 let bulk = 1;
-
+const splashText = document.querySelector(".hero-text-splash")
 /* function filterByCategory(menu, category) {
   menu.forEach((item) => {
     if (item.category.includes(category)) {
@@ -171,13 +171,13 @@ while (count < menu.length * 2) {
 function addToCart(item) {
   // this function assumes that it will only be used when buttons are pressed on the website, not when its initialized in the file
   if (cart[item]) {
-    cart[item].qty++;
-    cart.total += cart[item].price;
+    cart[item].qty += bulk;
+    cart.total += cart[item].price * bulk;
     console.log(cart);
   } else {
     found = menu.find((element) => (element.name === item));
-    cart[item] = { qty: 1, price: found.price }; // the price isnt correct, its a problem with the found variable
-    cart.total += cart[item].price; // fix later
+    cart[item] = { qty: bulk, price: found.price }; // the price isnt correct, its a problem with the found variable
+    cart.total += cart[item].price * bulk; // fix later
     console.log(cart);
   }
   if (document.querySelector(".pop").style.display === "flex") {
@@ -190,9 +190,11 @@ function removeAllFromCart() {
 }
 
 function filterByCat(category) {
-  document.querySelectorAll(".cards").forEach((card) => {
+  document.querySelectorAll(".card").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
-    if ((category = cardCat)) {
+    if ((category === cardCat)) {
+      card.style.display = "flex";
+    } else if (category === "everything"){
       card.style.display = "flex";
     } else {
       card.style.display = "none";
@@ -250,10 +252,26 @@ const buttons = [...document.querySelectorAll(".card-btn")];
 const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
 const filterButtons = [...document.querySelectorAll(".menu-filters-btn")];
 const cartDisplay = document.querySelector(".pop-content")
+const bulkDisplay = document.querySelector(".menu-bulk-display");
+
+bulkDisplay.textContent = bulk;
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     addToCart(event.target.closest(".card").getAttribute("data-item"));
+    button.textContent = `Added ${bulk} to Cart!`
+  }),
+);
+
+buttons.forEach((button) =>
+  button.addEventListener("mouseenter", function (event) {
+    button.textContent = "Add to Cart?"
+  }),
+);
+
+buttons.forEach((button) =>
+  button.addEventListener("mouseleave", function (event) {
+    button.textContent = "Add to Cart!"
   }),
 );
 
@@ -287,5 +305,18 @@ document.getElementById("cancel").addEventListener("click", function (event) {
   hideCart();
 });
 
+document.getElementById("minus").addEventListener("click", function (event) {
+  bulk--;
+  if (bulk < 1) {
+    bulk = 1;
+  }
+  bulkDisplay.textContent = bulk;
+});
+
+document.getElementById("plus").addEventListener("click", function (event) {
+  bulk++;
+  bulkDisplay.textContent = bulk;
+});
+
 addToCart("Bread");
-showCart();
+// showCart();
