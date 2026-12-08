@@ -156,7 +156,7 @@ function inject(item) {
     `<div class="card" data-item="${item.name}" data-category="${item.category}">
       <h2>${item.name}</h2>
       <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
-      <p>${item.price} Emerald(s)</p>
+      <p>${item.price} Emeralds</p>
       <p>Stock: 16/29</p>
       <button class="card-btn" href="#shop#">Add to Cart!</button>
     </div>`,
@@ -173,15 +173,20 @@ function addToCart(item) {
   if (cart[item]) {
     cart[item].qty++;
     cart.total += cart[item].price;
-    console.log("item in cart, added 1");
     console.log(cart);
   } else {
-    found = menu.find((element) => (element.name = item));
+    found = menu.find((element) => (element.name === item));
     cart[item] = { qty: 1, price: found.price }; // the price isnt correct, its a problem with the found variable
     cart.total += cart[item].price; // fix later
-    console.log("item added to cart");
     console.log(cart);
   }
+  if (document.querySelector(".pop").style.display === "flex") {
+    showCart();
+  }
+}
+
+function removeAllFromCart() {
+  console.log("deleted");
 }
 
 function filterByCat(category) {
@@ -201,37 +206,50 @@ function getRandomInt(max) {
 
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
-  let cartDisplay = document.querySelector(".pop-cart");
+  let cartDisplay = document.querySelector(".pop-content");
   cartDisplay.textContent = "";
-  console.log("viewing cart"); // maybe the if statement enlarges the total or makes it come last
   Object.entries(cart).forEach((item) => {
-    if ((item[0] = "total")) {
+    if ((item[0] === "total")) {
       // for some reason now every object name is total and the price is an object
       cartDisplay.insertAdjacentHTML(
         "beforeend",
         `
-      <li>Total: ${item[1]} Emeralds</li>
+      <h2 class="pop-content-total">Total: ${item[1]} Emeralds</h2>
       `,
       );
     } else {
       cartDisplay.insertAdjacentHTML(
         "beforeend",
         `
-      <li>${item[0]} x${item[1].qty} (${item[1].price} Emeralds)</li>
-      `,
+        <div class="pop-card">
+          <div class="pop-card-overview">
+            <h2 class="pop-card-item">${item[0]}</h2>
+            <img class="pop-card-image" src="Images/${item[0]}.png">          
+          </div>
+          <div class="pop-card-stats">
+            <p>${item[1].price} Emeralds Each</p>
+            <p>Quantity: ${item[1].qty}</p>
+            <p>Total: ${item[1].price * item[1].qty} Emeralds</p>
+          </div>
+          <div class="pop-card-button">
+            <button class="remove-one-btn">Remove One</button>
+            <button class="remove-all-btn">Remove All</button>
+          </div>
+        </div>
+        `,
       );
     }
   });
 }
 
 function hideCart() {
-  console.log("exiting cart");
   document.querySelector(".pop").style.display = "none";
 }
 
 const buttons = [...document.querySelectorAll(".card-btn")];
 const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
 const filterButtons = [...document.querySelectorAll(".menu-filters-btn")];
+const cartDisplay = document.querySelector(".pop-content")
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
@@ -260,6 +278,7 @@ filterButtons.forEach((button) =>
   }),
 );
 
+
 document.getElementById("cart").addEventListener("click", function (event) {
   showCart();
 });
@@ -268,10 +287,5 @@ document.getElementById("cancel").addEventListener("click", function (event) {
   hideCart();
 });
 
-/* 
-filterButtons.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    filterByCat(`${button.id}`)
-  }),
-); 
-*/
+addToCart("Bread");
+showCart();

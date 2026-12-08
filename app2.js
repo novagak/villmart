@@ -163,7 +163,7 @@ function filterByCat(category) {
 
 let items = ["apple", "banana", "sengun"];
 items.splice(1, 1); // this can be used to remove items from the cart as long as you know the index of the item.
-// first variable is index / position in cart, second is how many you want to remove
+// first variable is index / position in cart, second is how many you want to remove from that point moving forward. if the second value was 2, both banana and sengun would be removed.
 console.log(items);
 
 function showCart() {
