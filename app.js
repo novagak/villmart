@@ -141,13 +141,6 @@ let cart = {
 let count = 0;
 let bulk = 1;
 const splashText = document.querySelector(".hero-text-splash")
-/* function filterByCategory(menu, category) {
-  menu.forEach((item) => {
-    if (item.category.includes(category)) {
-      console.log(item.name);
-    }
-  });
-} */
 
 function inject(item) {
   const container = document.querySelector(".container");
