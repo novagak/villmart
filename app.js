@@ -15,6 +15,21 @@ let menu = [
     price: 1,
   },
   {
+    name: "Cake",
+    category: "food",
+    price: 4
+  },
+  {
+    name: "Steak",
+    category: "food",
+    price: 2
+  },
+  {
+    name: "Apple",
+    category: "food",
+    price: 1
+  },
+  {
     name: "Diamond Sword",
     category: "weapon",
     price: 8,
@@ -28,6 +43,21 @@ let menu = [
     name: "Crossbow",
     category: "weapon",
     price: 6,
+  },
+  {
+    name: "Mace",
+    category: "weapon",
+    price: 25
+  },
+  {
+    name: "Trident",
+    category: "weapon",
+    price: 20
+  },
+  {
+    name: "Iron Throwing Disc",
+    category: "weapon",
+    price: 10
   },
   {
     name: "Iron Pickaxe",
@@ -45,6 +75,21 @@ let menu = [
     price: 6,
   },
   {
+    name: "Netherite Hoe",
+    category: "tool",
+    price: 20
+  },
+  {
+    name: "Shears",
+    category: "tool",
+    price: 4
+  },
+  {
+    name: "Fishing Rod",
+    category: "tool",
+    price: 5
+  },
+  {
     name: "Leather Boots",
     category: "armor",
     price: 2,
@@ -60,6 +105,21 @@ let menu = [
     price: 6,
   },
   {
+    name: "Netherite Chestplate",
+    category: "armor",
+    price: 50
+  },
+  {
+    name: "Iron Leggings",
+    category: "armor",
+    price: 3
+  },
+  {
+    name: "Shield",
+    category: "armor",
+    price: 4
+  },
+  {
     name: "Mending",
     category: "enchantment",
     price: 10,
@@ -72,7 +132,22 @@ let menu = [
   {
     name: "Power IV",
     category: "enchantment",
+    price: 6,
+  },
+  {
+    name: "Fire Aspect I",
+    category: "enchantment",
+    price: 9,
+  },
+  {
+    name: "Thorns I",
+    category: "enchantment",
     price: 7,
+  },
+  {
+    name: "Unbreaking III",
+    category: "enchantment",
+    price: 12,
   },
   {
     name: "Lapis Lazuli",
@@ -90,6 +165,21 @@ let menu = [
     price: 2,
   },
   {
+    name: "Coal",
+    category: "ore",
+    price: 1,
+  },
+  {
+    name: "why",
+    category: "ore",
+    price: 1,
+  },
+  {
+    name: "Diamond",
+    category: "ore",
+    price: 3,
+  },
+  {
     name: "Paper",
     category: "resource",
     price: 1,
@@ -103,6 +193,21 @@ let menu = [
     name: "Spider Eye",
     category: "resource",
     price: 1,
+  },
+  {
+    name: "Bone",
+    category: "resource",
+    price: 1,
+  },
+  {
+    name: "Leather",
+    category: "resource",
+    price: 1,
+  },
+  {
+    name: "Wither Skeleton Skull",
+    category: "resource",
+    price: 10,
   },
   {
     name: "Carrot",
@@ -120,14 +225,44 @@ let menu = [
     price: 1,
   },
   {
+    name: "Sugar Cane",
+    category: "crop",
+    price: 1,
+  },
+  {
+    name: "Beetroot Seeds",
+    category: "crop",
+    price: 1,
+  },
+  {
+    name: "Sweet Berries",
+    category: "crop",
+    price: 1,
+  },
+  {
     name: "Grass Block",
     category: "block",
     price: 1,
   },
   {
+    name: "Oak Log",
+    category: "block",
+    price: 2,
+  },
+  {
     name: "Stone",
     category: "block",
     price: 1,
+  },
+  {
+    name: "Obsidian",
+    category: "block",
+    price: 5,
+  },
+  {
+    name: "Bedrock",
+    category: "block",
+    price: 100,
   },
   {
     name: "Barrier",
@@ -138,7 +273,6 @@ let menu = [
 let cart = {
   total: 0,
 };
-let count = 0;
 let bulk = 1;
 const splashText = document.querySelector(".hero-text-splash")
 
@@ -156,10 +290,9 @@ function inject(item) {
   );
 }
 
-while (count < menu.length * 2) {
-  inject(menu[getRandomInt(menu.length)]);
-  count++;
-}
+menu.forEach((item) => {
+  inject(item);
+})
 
 function addToCart(item) {
   // this function assumes that it will only be used when buttons are pressed on the website, not when its initialized in the file
@@ -185,7 +318,7 @@ function removeAllFromCart() {
 function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
-    if ((category === cardCat)) {
+    if ((cardCat.includes(category))) {
       card.style.display = "flex";
     } else if (category === "everything"){
       card.style.display = "flex";
@@ -311,5 +444,9 @@ document.getElementById("plus").addEventListener("click", function (event) {
   bulkDisplay.textContent = bulk;
 });
 
-addToCart("Bread");
-showCart();
+/*
+what to do:
+implement item stock
+discount codes...
+make the cart fit inside the window, or make it so that you can scroll
+*/
