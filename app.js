@@ -319,4 +319,4 @@ document.getElementById("plus").addEventListener("click", function (event) {
 });
 
 addToCart("Bread");
-// showCart();
+showCart();
