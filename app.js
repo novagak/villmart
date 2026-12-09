@@ -273,6 +273,11 @@ let menu = [
 let cart = {
   total: 0,
 };
+let couponCodes = [
+  {code: "heroofthevillage", discount: 0.7},
+  {code: "freeitems", discount: 0},
+  {code: "evilcode", discount: 1.5}
+]
 let bulk = 1;
 const splashText = document.querySelector(".hero-text-splash")
 
@@ -311,16 +316,12 @@ function addToCart(item) {
   }
 }
 
-function removeAllFromCart() {
-  console.log("deleted");
-}
-
 function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
     if ((cardCat.includes(category))) {
       card.style.display = "flex";
-    } else if (category === "everything"){
+    } else if (category === "everything") {
       card.style.display = "flex";
     } else {
       card.style.display = "none";
@@ -335,17 +336,13 @@ function getRandomInt(max) {
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
   let cartDisplay = document.querySelector(".pop-content");
+  let totalDisplay = document.querySelector(".pop-content-total");
+
+  totalDisplay.textContent = `Total: ${cart.total} Emeralds`
   cartDisplay.textContent = "";
+
   Object.entries(cart).forEach((item) => {
-    if ((item[0] === "total")) {
-      // for some reason now every object name is total and the price is an object
-      cartDisplay.insertAdjacentHTML(
-        "beforeend",
-        `
-      <h2 class="pop-content-total">Total: ${item[1]} Emeralds</h2>
-      `,
-      );
-    } else {
+    if ((item[0] !== "total")) {
       cartDisplay.insertAdjacentHTML(
         "beforeend",
         `
@@ -359,9 +356,9 @@ function showCart() {
             <p>Quantity: ${item[1].qty}</p>
             <p>Total: ${item[1].price * item[1].qty} Emeralds</p>
           </div>
-          <div class="pop-card-button">
-            <button class="remove-one-btn">Remove One</button>
-            <button class="remove-all-btn">Remove All</button>
+          <div class="pop-card-buttons">
+            <button class="remove-btn" id="one" data-item="${item[0]}">Remove One</button>
+            <button class="remove-btn" id="all" data-item="${item[0]}">Remove All</button>
           </div>
         </div>
         `,
@@ -379,7 +376,6 @@ const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
 const filterButtons = [...document.querySelectorAll(".menu-filters-btn")];
 const cartDisplay = document.querySelector(".pop-content")
 const bulkDisplay = document.querySelector(".menu-bulk-display");
-
 bulkDisplay.textContent = bulk;
 
 buttons.forEach((button) =>
@@ -422,6 +418,29 @@ filterButtons.forEach((button) =>
   }),
 );
 
+cartDisplay.addEventListener("click", function (event) {
+  const button = event.target.closest(".remove-btn");
+  const itemName = button.getAttribute("data-item")
+  if (button) {
+    if (button.id === "one") {
+      if (cart[itemName] && cart[itemName].qty > 1) {
+        cart[itemName].qty = cart[itemName].qty - 1;
+        cart.total = cart.total - cart[itemName].price;
+      } else if (cart[itemName]) {
+        cart.total = cart.total - cart[itemName].price;
+        delete cart[itemName];
+      }
+    } else if (button.id === "all") {
+      if (cart[itemName]) {
+        cart.total = cart.total - cart[itemName].price * cart[itemName].qty;
+        delete cart[itemName];
+        console.log(cart);
+        showCart();
+      }
+    }
+  }
+  showCart();
+});
 
 document.getElementById("cart").addEventListener("click", function (event) {
   showCart();
@@ -444,9 +463,27 @@ document.getElementById("plus").addEventListener("click", function (event) {
   bulkDisplay.textContent = bulk;
 });
 
+addToCart("Bedrock");
+showCart();
+
+document.querySelector("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  let input = document.querySelector("#coupon");
+  let enteredCode = input.value
+
+  couponCodes.forEach((coupon) => {
+    let usedCodes = []
+    if (enteredCode === coupon.code && !usedCodes.includes(enteredCode)) {
+      cart.total *= coupon.discount;
+      usedCodes.push(enteredCode);
+      showCart()
+    }
+  })
+
+  input.value = "";
+});
+
 /*
 what to do:
 implement item stock
-discount codes...
-make the cart fit inside the window, or make it so that you can scroll
 */

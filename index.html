@@ -10,13 +10,13 @@
     <nav class="navbar">
         <ul>
             <li><a href="#menu">Shop Now!</a></li>
-            <li><a href="#" id="cart">View Cart</a></li>
+            <li><a href="#usecodefreeitems" id="cart">View Cart</a></li>
         </ul>
     </nav>
     <section class="hero">
         <div class="hero-content">
             <img class="hero-logo" src="Images/Website Title 2.png" alt="Website Title">
-            <h2 class="hero-splash-text">Scroll down to find the good stuff!</h2>
+            <h2 class="hero-splash-text">Use code "heroofthevillage" for 30% off at checkout!</h2>
         </div>
     </section>
     <div class="menu" id="menu">
@@ -46,8 +46,16 @@
             <h2>Cart</h2>
             <button id="cancel">X</button>
         </div>
+        <h2 class="pop-content-total">Total: ${item[1]} Emeralds</h2>
         <div class="pop-content">
             
+        </div>
+        <div class="coupon">
+            <form action="">
+                <label for="coupon">Coupon Code</label>
+                <input type="text" name="coupon" id="coupon" />
+                <button type="submit">Submit Code</button>
+            </form>
         </div>
     </div>
     <script src="app.js"></script>
