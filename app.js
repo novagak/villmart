@@ -463,9 +463,6 @@ document.getElementById("plus").addEventListener("click", function (event) {
   bulkDisplay.textContent = bulk;
 });
 
-addToCart("Bedrock");
-showCart();
-
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   let input = document.querySelector("#coupon");
