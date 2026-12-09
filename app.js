@@ -288,8 +288,7 @@ function inject(item) {
     `<div class="card" data-item="${item.name}" data-category="${item.category}">
       <h2>${item.name}</h2>
       <img class="card-image" src="Images/${item.name}.png" alt="${item.name}">
-      <p>${item.price} Emeralds</p>
-      <p>Stock: 16/29</p>
+      <p>${item.price} Emerald(s)</p>
       <button class="card-btn" href="#shop#">Add to Cart!</button>
     </div>`,
   );
@@ -300,15 +299,14 @@ menu.forEach((item) => {
 })
 
 function addToCart(item) {
-  // this function assumes that it will only be used when buttons are pressed on the website, not when its initialized in the file
   if (cart[item]) {
     cart[item].qty += bulk;
     cart.total += cart[item].price * bulk;
     console.log(cart);
   } else {
     found = menu.find((element) => (element.name === item));
-    cart[item] = { qty: bulk, price: found.price }; // the price isnt correct, its a problem with the found variable
-    cart.total += cart[item].price * bulk; // fix later
+    cart[item] = { qty: bulk, price: found.price };
+    cart.total += cart[item].price * bulk;
     console.log(cart);
   }
   if (document.querySelector(".pop").style.display === "flex") {
@@ -338,7 +336,7 @@ function showCart() {
   let cartDisplay = document.querySelector(".pop-content");
   let totalDisplay = document.querySelector(".pop-content-total");
 
-  totalDisplay.textContent = `Total: ${cart.total} Emeralds`
+  totalDisplay.textContent = `Total: ${cart.total} Emerald(s)`
   cartDisplay.textContent = "";
 
   Object.entries(cart).forEach((item) => {
@@ -352,9 +350,9 @@ function showCart() {
             <img class="pop-card-image" src="Images/${item[0]}.png">          
           </div>
           <div class="pop-card-stats">
-            <p>${item[1].price} Emeralds Each</p>
+            <p>${item[1].price} Emerald(s) Each</p>
             <p>Quantity: ${item[1].qty}</p>
-            <p>Total: ${item[1].price * item[1].qty} Emeralds</p>
+            <p>Total: ${item[1].price * item[1].qty} Emerald(s)</p>
           </div>
           <div class="pop-card-buttons">
             <button class="remove-btn" id="one" data-item="${item[0]}">Remove One</button>
@@ -376,7 +374,7 @@ const bulkButtons = [...document.querySelectorAll(".card-bulk-btn")];
 const filterButtons = [...document.querySelectorAll(".menu-filters-btn")];
 const cartDisplay = document.querySelector(".pop-content")
 const bulkDisplay = document.querySelector(".menu-bulk-display");
-bulkDisplay.textContent = bulk;
+bulkDisplay.textContent = `Bulk: ${bulk}`;
 
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
@@ -455,12 +453,12 @@ document.getElementById("minus").addEventListener("click", function (event) {
   if (bulk < 1) {
     bulk = 1;
   }
-  bulkDisplay.textContent = bulk;
+  bulkDisplay.textContent = `Bulk: ${bulk}`;
 });
 
 document.getElementById("plus").addEventListener("click", function (event) {
   bulk++;
-  bulkDisplay.textContent = bulk;
+  bulkDisplay.textContent = `Bulk: ${bulk}`;
 });
 
 document.querySelector("form").addEventListener("submit", function (event) {
@@ -479,8 +477,3 @@ document.querySelector("form").addEventListener("submit", function (event) {
 
   input.value = "";
 });
-
-/*
-what to do:
-implement item stock
-*/

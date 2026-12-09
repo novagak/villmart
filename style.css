@@ -185,7 +185,7 @@ body {
     font-size: 20px;
 }
 
-.card-bulk { /* useless */
+.card-bulk {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
